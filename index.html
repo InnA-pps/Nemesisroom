@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nemesis Room — Colorimetría & Extensiones | Poza Rica, Veracruz</title>
+<meta name="description" content="Nemesis Room, el estudio de Nancy Rodríguez en Poza Rica, Veracruz. Colorimetría de nivel internacional, extensiones de cabello, cortes y tratamientos. Agenda tu cita." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0d0d0f',
+          ink2: '#141416',
+          gold: '#c9a24b',
+          gold2: '#e3c887',
+          cream: '#f4efe6',
+          smoke: '#9b948a'
+        },
+        fontFamily: {
+          sans: ['Outfit', 'sans-serif'],
+          serif: ['Cormorant Garamond', 'serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0d0d0f; }
+  .marquee-track { display: flex; width: max-content; }
+  .accordion-item { transition: flex-grow .7s cubic-bezier(.22,.61,.36,1); }
+  .accordion-item:hover { flex-grow: 4.5; }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+  .word { opacity: .12; }
+</style>
+</head>
+<body class="bg-ink text-cream font-sans antialiased">
+<main class="overflow-x-hidden w-full max-w-full grain relative">
+
+  <!-- ===== NAV ===== -->
+  <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[min(92%,1120px)]">
+    <nav class="flex items-center justify-between px-6 py-3 rounded-full bg-ink/60 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40">
+      <a href="#" class="flex items-baseline gap-2">
+        <span class="font-serif italic text-2xl font-medium tracking-tight text-cream">Nemesis</span>
+        <span class="text-[10px] tracking-[0.35em] uppercase text-gold">Room</span>
+      </a>
+      <div class="hidden md:flex items-center gap-9 text-[13px] tracking-wide text-smoke">
+        <a href="#servicios" class="hover:text-cream transition-colors">Servicios</a>
+        <a href="artista.html" class="hover:text-cream transition-colors">La Artista</a>
+        <a href="#maestria" class="hover:text-cream transition-colors">Maestría</a>
+        <a href="#testimonios" class="hover:text-cream transition-colors">Testimonios</a>
+      </div>
+      <a href="contacto.html"
+         class="text-[12px] tracking-widest uppercase px-5 py-2.5 rounded-full bg-gold text-ink font-semibold hover:bg-gold2 transition-colors">
+        Agenda tu cita
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO (Attention) ===== -->
+  <section class="relative min-h-screen flex items-center justify-center px-6 pt-28 pb-20">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=80"
+           alt="Interior de estudio de belleza" class="w-full h-full object-cover opacity-50 contrast-125" />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(13,13,15,0.55)_55%,rgba(13,13,15,0.92)_100%)]"></div>
+    </div>
+    <div class="relative z-10 max-w-6xl w-full text-center">
+      <p class="text-[11px] md:text-xs tracking-[0.45em] uppercase text-gold mb-7">Poza Rica · Veracruz · México</p>
+      <h1 class="font-serif font-medium leading-[1.02] text-[clamp(3rem,7vw,6.5rem)] text-cream">
+        El color tiene<br class="hidden md:block" /> un <span class="italic text-gold2">nuevo nombre</span>
+      </h1>
+      <p class="mt-8 max-w-xl mx-auto text-base md:text-lg text-smoke font-light">
+        Colorimetría de nivel internacional y extensionismo capilar, dirigidos por Nancy Rodríguez — Master Diamante en color.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="contacto.html" class="w-full sm:w-auto px-9 py-4 rounded-full bg-cream text-ink font-semibold tracking-wide text-sm hover:bg-white transition-colors">
+          Agendar ahora
+        </a>
+        <a href="artista.html" class="w-full sm:w-auto px-9 py-4 rounded-full border border-white/25 text-cream font-medium tracking-wide text-sm hover:bg-white/10 transition-colors">
+          Conoce a Nancy
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gold/70">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE (Interest) ===== -->
+  <section class="py-14 border-y border-white/10 bg-ink2 overflow-hidden">
+    <div class="marquee-track" id="marquee">
+      <div class="flex items-center gap-14 pr-14 text-2xl md:text-4xl font-serif italic text-cream/80 whitespace-nowrap" id="marqueeInner">
+        <span>Master Diamante en Colorimetría</span><span class="text-gold not-italic text-sm font-sans tracking-widest uppercase">◆</span>
+        <span>Máster Oro Extensionista</span><span class="text-gold not-italic text-sm font-sans tracking-widest uppercase">◆</span>
+        <span>Educadora Certificada</span><span class="text-gold not-italic text-sm font-sans tracking-widest uppercase">◆</span>
+        <span>Balayage &amp; Mechas</span><span class="text-gold not-italic text-sm font-sans tracking-widest uppercase">◆</span>
+        <span>Extensiones de Fibra &amp; Humano</span><span class="text-gold not-italic text-sm font-sans tracking-widest uppercase">◆</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS BENTO (Interest) ===== -->
+  <section id="servicios" class="py-32 md:py-48 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16 md:mb-24 max-w-2xl">
+        <p class="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Servicios</p>
+        <h2 class="font-serif text-4xl md:text-6xl font-medium leading-[1.05]">Todo para tu cabello,<br />bajo un mismo techo.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 auto-rows-[220px] md:auto-rows-[260px] gap-4 grid-flow-dense">
+        <!-- 1: Colorimetría (grande 4x2) -->
+        <a href="#contacto" class="group relative md:col-span-4 md:row-span-2 rounded-2xl overflow-hidden border border-white/10">
+          <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1600&q=80" alt="Colorimetría" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"></div>
+          <div class="absolute bottom-0 p-8">
+            <h3 class="font-serif text-3xl md:text-4xl font-medium">Colorimetría Avanzada</h3>
+            <p class="mt-2 text-smoke max-w-md font-light">Mechas, balayage, babylights y color total con precisión de Master Diamante.</p>
+          </div>
+        </a>
+        <!-- 2: Extensiones (2x1) -->
+        <a href="#contacto" class="group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden border border-white/10">
+          <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80" alt="Extensiones" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-ink/10"></div>
+          <div class="absolute bottom-0 p-6">
+            <h3 class="font-serif text-2xl font-medium">Extensiones</h3>
+            <p class="text-smoke text-sm font-light">Fibra y cabello humano</p>
+          </div>
+        </a>
+        <!-- 3: Cortes (2x1) -->
+        <a href="#contacto" class="group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden border border-white/10">
+          <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=1200&q=80" alt="Cortes" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-ink/10"></div>
+          <div class="absolute bottom-0 p-6">
+            <h3 class="font-serif text-2xl font-medium">Cortes de Precisión</h3>
+            <p class="text-smoke text-sm font-light">Estilo a tu medida</p>
+          </div>
+        </a>
+        <!-- 4: Tratamientos (2x1) -->
+        <a href="#contacto" class="group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden border border-white/10">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80" alt="Tratamientos" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-ink/10"></div>
+          <div class="absolute bottom-0 p-6">
+            <h3 class="font-serif text-2xl font-medium">Tratamientos</h3>
+            <p class="text-smoke text-sm font-light">Alisados, hidratación y reparación</p>
+          </div>
+        </a>
+        <!-- 5: Peinados & Styling (2x1) -->
+        <a href="#contacto" class="group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden border border-white/10">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=80" alt="Peinados" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700 ease-out" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 to-ink/10"></div>
+          <div class="absolute bottom-0 p-6">
+            <h3 class="font-serif text-2xl font-medium">Peinados &amp; Styling</h3>
+            <p class="text-smoke text-sm font-light">Para cada ocasión</p>
+          </div>
+        </a>
+        <!-- 6: Asesoría (2x1) llenando esquina -->
+        <a href="#contacto" class="group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden border border-gold/30 bg-gradient-to-br from-gold/15 to-transparent flex items-end">
+          <div class="p-6">
+            <h3 class="font-serif text-2xl font-medium">Asesoría Personalizada</h3>
+            <p class="text-smoke text-sm font-light mt-1">Diagnóstico capilar y plan de color</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE / LA ARTISTA (Desire - pinning split) ===== -->
+  <section id="sobre" class="relative py-32 md:py-48 px-6 border-t border-white/10 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="assets/nancy-rodriguez.png" alt="Nancy Rodríguez, colorista de Nemesis Room" class="w-full h-full object-contain object-left opacity-100 contrast-[1.05]" />
+      <div class="absolute inset-0 bg-gradient-to-r from-ink/45 via-transparent to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16" id="sobreGrid">
+      <div class="lg:sticky lg:top-32 self-start" id="sobreTitle">
+        <p class="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">La Artista</p>
+        <h2 class="font-serif text-4xl md:text-6xl font-medium leading-[1.05]">Nancy<br />Rodríguez.</h2>
+        <p class="mt-6 text-smoke font-light max-w-md">
+          Colorista con formación internacional y fundadora de
+        </p>
+        <p class="mt-1 max-w-md">
+          <span class="font-serif italic text-gold2 text-xl font-medium">Nemesis Room.</span>
+        </p>
+      </div>
+      <div class="space-y-10" id="sobreCol">
+        <div class="border-l-2 border-gold/40 pl-6">
+          <h3 class="font-serif text-2xl font-medium">Master Diamante en Colorimetría</h3>
+          <p class="mt-2 text-smoke font-light leading-relaxed">Especialización de alto nivel en color capilar: corrección de color, mechas y técnicas de vanguardia.</p>
+        </div>
+        <div class="border-l-2 border-gold/40 pl-6">
+          <h3 class="font-serif text-2xl font-medium">Máster Oro Extensionista</h3>
+          <p class="mt-2 text-smoke font-light leading-relaxed">Aplicación experta de extensiones de fibra y cabello humano, con acabado natural e imperceptible.</p>
+        </div>
+        <div class="border-l-2 border-gold/40 pl-6">
+          <h3 class="font-serif text-2xl font-medium">Educadora Certificada</h3>
+          <p class="mt-2 text-smoke font-light leading-relaxed">Forma y comparte técnica a nuevas generaciones de estilistas, elevando el estándar del oficio.</p>
+        </div>
+        <div class="border-l-2 border-gold/40 pl-6">
+          <h3 class="font-serif text-2xl font-medium">Madre, artista y emprendedora</h3>
+          <p class="mt-2 text-smoke font-light leading-relaxed">Detrás de cada color hay una mujer apasionada por su familia y por transformar la confianza de sus clientas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAESTRÍA (Desire - scrub text reveal) ===== -->
+  <section id="maestria" class="py-32 md:py-48 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-[11px] tracking-[0.4em] uppercase text-gold mb-8">Maestría</p>
+      <p class="font-serif text-3xl md:text-5xl font-medium leading-[1.25] max-w-4xl mx-auto" id="revealText">
+        <span class="word">El</span> <span class="word">color</span> <span class="word">no</span> <span class="word">es</span> <span class="word">solo</span> <span class="word">tinte,</span> <span class="word">es</span> <span class="word">una</span> <span class="word">forma</span> <span class="word">de</span> <span class="word">reconocerse</span> <span class="word">en</span> <span class="word">el</span> <span class="word">espejo.</span>
+        <span class="word">En</span> <span class="word">Nemesis</span> <span class="word">Room</span> <span class="word">cada</span> <span class="word">tono</span> <span class="word">se</span> <span class="word">estudia</span> <span class="word">con</span> <span class="word">precisión</span> <span class="word">internacional.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ACORDEÓN HORIZONTAL (Desire) ===== -->
+  <section class="py-24 px-6 border-t border-white/10">
+    <div class="max-w-7xl mx-auto mb-14">
+      <p class="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">La experiencia</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-medium">Un ritual en cada servicio</h2>
+    </div>
+    <div class="flex flex-col md:flex-row gap-4 h-[520px] max-w-7xl mx-auto">
+      <div class="accordion-item flex-1 rounded-2xl overflow-hidden relative border border-white/10" style="background:linear-gradient(160deg,#1a1714,#0d0d0f)">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Color" />
+        <div class="absolute inset-0 bg-ink/30"></div>
+        <div class="relative z-10 p-7 flex flex-col justify-end h-full">
+          <h3 class="font-serif text-2xl font-medium whitespace-nowrap">Color</h3>
+          <p class="mt-2 text-smoke font-light text-sm opacity-0 md:group-hover:opacity-100 max-w-xs">Balayage, babylights, mechas y color global con fórmulas de precisión.</p>
+        </div>
+      </div>
+      <div class="accordion-item flex-1 rounded-2xl overflow-hidden relative border border-white/10" style="background:linear-gradient(160deg,#141210,#0d0d0f)">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Extensiones" />
+        <div class="absolute inset-0 bg-ink/30"></div>
+        <div class="relative z-10 p-7 flex flex-col justify-end h-full">
+          <h3 class="font-serif text-2xl font-medium whitespace-nowrap">Extensiones</h3>
+          <p class="mt-2 text-smoke font-light text-sm opacity-0 max-w-xs">Fibra y cabello humano aplicados con técnica Máster Oro, acabado natural.</p>
+        </div>
+      </div>
+      <div class="accordion-item flex-1 rounded-2xl overflow-hidden relative border border-white/10" style="background:linear-gradient(160deg,#141210,#0d0d0f)">
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Tratamientos" />
+        <div class="absolute inset-0 bg-ink/30"></div>
+        <div class="relative z-10 p-7 flex flex-col justify-end h-full">
+          <h3 class="font-serif text-2xl font-medium whitespace-nowrap">Tratamientos</h3>
+          <p class="mt-2 text-smoke font-light text-sm opacity-0 max-w-xs">Alisados, hidratación profunda y reparación para cabello sano y brillante.</p>
+        </div>
+      </div>
+      <div class="accordion-item flex-1 rounded-2xl overflow-hidden relative border border-white/10" style="background:linear-gradient(160deg,#141210,#0d0d0f)">
+        <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Cortes" />
+        <div class="absolute inset-0 bg-ink/30"></div>
+        <div class="relative z-10 p-7 flex flex-col justify-end h-full">
+          <h3 class="font-serif text-2xl font-medium whitespace-nowrap">Cortes</h3>
+          <p class="mt-2 text-smoke font-light text-sm opacity-0 max-w-xs">Cortes de precisión que respetan tu estructura y estilo de vida.</p>
+        </div>
+      </div>
+      <div class="accordion-item flex-1 rounded-2xl overflow-hidden relative border border-white/10" style="background:linear-gradient(160deg,#141210,#0d0d0f)">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Peinados" />
+        <div class="absolute inset-0 bg-ink/30"></div>
+        <div class="relative z-10 p-7 flex flex-col justify-end h-full">
+          <h3 class="font-serif text-2xl font-medium whitespace-nowrap">Peinados</h3>
+          <p class="mt-2 text-smoke font-light text-sm opacity-0 max-w-xs">Styling para eventos, sesiones y ocasiones especiales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIOS (Desire) ===== -->
+  <section id="testimonios" class="py-32 md:py-48 px-6 bg-ink2 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-14 text-center">
+        <p class="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Testimonios</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-medium">Clientas que se transforman</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="rounded-2xl border border-white/10 p-8 bg-ink/40">
+          <blockquote class="font-serif italic text-xl leading-relaxed">"El mejor balayage que me han hecho. Se nota la formación internacional en cada detalle del color."</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center font-serif text-gold">M</span>
+            <div><p class="text-sm font-medium">Mariana G.</p><p class="text-xs text-smoke">Poza Rica</p></div>
+          </figcaption>
+        </figure>
+        <figure class="rounded-2xl border border-white/10 p-8 bg-ink/40">
+          <blockquote class="font-serif italic text-xl leading-relaxed">"Mis extensiones se ven completamente naturales. Nancy es una maestra, sin exagerar."</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center font-serif text-gold">C</span>
+            <div><p class="text-sm font-medium">Carla T.</p><p class="text-xs text-smoke">Tuxpan</p></div>
+          </figcaption>
+        </figure>
+        <figure class="rounded-2xl border border-white/10 p-8 bg-ink/40">
+          <blockquote class="font-serif italic text-xl leading-relaxed">"Llegué con un color arruinado y salí con un tono perfecto. Trato cercano y resultados impecables."</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center font-serif text-gold">A</span>
+            <div><p class="text-sm font-medium">Alejandra R.</p><p class="text-xs text-smoke">Papantla</p></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA / CONTACTO (Action) ===== -->
+  <section id="contacto" class="py-32 md:py-48 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="font-serif text-[clamp(2.8rem,8vw,7rem)] font-medium leading-[1.0]">
+        Tu <span class="italic text-gold2">transformación</span><br />empieza aquí.
+      </h2>
+      <p class="mt-8 text-smoke font-light max-w-xl mx-auto text-lg">
+        Agenda tu cita en Nemesis Room. Estudio de color y extensiones en Poza Rica, Veracruz.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="contacto.html"
+           class="w-full sm:w-auto px-10 py-4 rounded-full bg-gold text-ink font-semibold tracking-wide text-sm hover:bg-gold2 transition-colors">
+          Reservar mi cita
+        </a>
+        <a href="https://wa.me/5210000000000" target="_blank" rel="noopener"
+           class="w-full sm:w-auto px-10 py-4 rounded-full border border-white/25 text-cream font-medium tracking-wide text-sm hover:bg-white/10 transition-colors">
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t border-white/10 py-16 px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <p class="font-serif italic text-2xl">Nemesis <span class="text-gold text-[11px] tracking-[0.35em] uppercase not-italic">Room</span></p>
+        <p class="mt-3 text-smoke font-light text-sm max-w-xs">Colorimetría y extensionismo capilar de nivel internacional, por Nancy Rodríguez.</p>
+      </div>
+      <div>
+        <p class="text-[11px] tracking-[0.35em] uppercase text-gold mb-4">Horario</p>
+        <p class="text-smoke font-light text-sm">Lunes a Sábado — 9:00 a 19:00</p>
+        <p class="text-smoke font-light text-sm mt-1">Domingo — 10:00 a 15:00</p>
+      </div>
+      <div>
+        <p class="text-[11px] tracking-[0.35em] uppercase text-gold mb-4">Ubicación</p>
+        <p class="text-smoke font-light text-sm">Poza Rica, Veracruz, México</p>
+        <div class="mt-3 flex items-center gap-4">
+          <a href="https://www.instagram.com/nancyrodz_hairartist" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 hover:bg-gold/10 flex items-center justify-center transition-colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#f4efe6" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/paviis.rodriguez/" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 hover:bg-gold/10 flex items-center justify-center transition-colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f4efe6"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3V11H8.5v3h2.8v7h2.2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-smoke">© <span id="year"></span> Nemesis Room. Todos los derechos reservados.</p>
+      <p class="text-xs text-smoke">Poza Rica · Veracruz · México</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/5210000000000" target="_blank" rel="noopener" aria-label="WhatsApp"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-black/50 hover:scale-110 transition-transform"
+     style="background:#c9a24b;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#0d0d0f"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28z"/></svg>
+  </a>
+
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Marquee infinito
+  const inner = document.getElementById('marqueeInner');
+  const marquee = document.getElementById('marquee');
+  const clone = inner.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  marquee.appendChild(clone);
+  gsap.to('.marquee-track', {
+    xPercent: -50,
+    ease: 'none',
+    duration: 30,
+    repeat: -1
+  });
+
+  // Fade + scale en el bento al hacer scroll
+  gsap.utils.toArray('#servicios .group').forEach((el) => {
+    gsap.fromTo(el, { opacity: 0, y: 60, scale: 0.96 }, {
+      opacity: 1, y: 0, scale: 1, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  // Pinning split: título fijo, columna scroll
+  gsap.fromTo('#sobreCol > div', { opacity: 0, y: 50 }, {
+    opacity: 1, y: 0, stagger: 0.18, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: '#sobreCol', start: 'top 80%' }
+  });
+
+  // Scrub text reveal
+  const words = gsap.utils.toArray('#revealText .word');
+  gsap.to(words, {
+    opacity: 1, stagger: 0.08, ease: 'none',
+    scrollTrigger: {
+      trigger: '#revealText', start: 'top 78%', end: 'bottom 45%',
+      scrub: true
+    }
+  });
+
+  // Acordeón horizontal: contenido aparece al expandirse (hover manejado por CSS)
+  gsap.fromTo('#maestria', { opacity: 0.4 }, {
+    opacity: 1, scrollTrigger: { trigger: '#maestria', start: 'top 70%', end: 'bottom 40%', scrub: true }
+  });
+
+  // Testimonios
+  gsap.utils.toArray('#testimonios figure').forEach((el) => {
+    gsap.fromTo(el, { opacity: 0, y: 40 }, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+</script>
+</body>
+</html>

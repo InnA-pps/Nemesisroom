@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agenda tu cita — Nemesis Room | Poza Rica, Veracruz</title>
+<meta name="description" content="Reserva tu cita en Nemesis Room. Elige fecha, hora y servicio, y confirma por WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0d0d0f',
+          ink2: '#141416',
+          gold: '#c9a24b',
+          gold2: '#e3c887',
+          cream: '#f4efe6',
+          smoke: '#9b948a'
+        },
+        fontFamily: {
+          sans: ['Outfit', 'sans-serif'],
+          serif: ['Cormorant Garamond', 'serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  body { background: #0d0d0f; }
+  .grain::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+  .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 14px; cursor: pointer; transition: all .18s ease; color: #f4efe6; }
+  .cal-day:hover { background: rgba(201,162,75,.18); }
+  .cal-day.off { color: #4a4640; cursor: not-allowed; }
+  .cal-day.selected { background: #c9a24b; color: #0d0d0f; font-weight: 700; }
+  .cal-day.today { box-shadow: inset 0 0 0 1.5px rgba(201,162,75,.7); }
+  .slot { padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); font-size: 13px; cursor: pointer; transition: all .18s ease; color: #f4efe6; }
+  .slot:hover { border-color: rgba(201,162,75,.6); }
+  .slot.selected { background: #c9a24b; color: #0d0d0f; border-color: #c9a24b; font-weight: 600; }
+  .slot.disabled { opacity: .3; cursor: not-allowed; }
+  .step-active { background: #c9a24b; color: #0d0d0f; }
+</style>
+</head>
+<body class="bg-ink text-cream font-sans antialiased grain">
+<main class="relative z-10 overflow-x-hidden w-full max-w-full">
+
+  <!-- NAV -->
+  <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[min(92%,1120px)]">
+    <nav class="flex items-center justify-between px-6 py-3 rounded-full bg-ink/60 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40">
+      <a href="index.html" class="flex items-baseline gap-2">
+        <span class="font-serif italic text-2xl font-medium tracking-tight text-cream">Nemesis</span>
+        <span class="text-[10px] tracking-[0.35em] uppercase text-gold">Room</span>
+      </a>
+      <div class="hidden md:flex items-center gap-9 text-[13px] tracking-wide text-smoke">
+        <a href="index.html" class="hover:text-cream transition-colors">Inicio</a>
+        <a href="index.html#servicios" class="hover:text-cream transition-colors">Servicios</a>
+        <a href="index.html#sobre" class="hover:text-cream transition-colors">La Artista</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://www.instagram.com/nancyrodz_hairartist" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 flex items-center justify-center transition-colors">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#f4efe6" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/paviis.rodriguez/" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 flex items-center justify-center transition-colors">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f4efe6"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3V11H8.5v3h2.8v7h2.2z"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HEADER -->
+  <section class="pt-40 pb-12 px-6 text-center">
+    <p class="text-[11px] tracking-[0.45em] uppercase text-gold mb-5">Reservación en línea</p>
+    <h1 class="font-serif font-medium leading-[1.02] text-[clamp(2.6rem,6vw,5.5rem)] text-cream">
+      Agenda tu <span class="italic text-gold2">cita</span>
+    </h1>
+    <p class="mt-6 text-smoke font-light max-w-xl mx-auto text-lg">
+      Elige el servicio, la fecha y la hora que prefieras. Al confirmar, se abrirá WhatsApp con tu solicitud lista para enviar.
+    </p>
+  </section>
+
+  <!-- PASOS -->
+  <section class="px-6 pb-6">
+    <div class="max-w-3xl mx-auto flex items-center gap-2">
+      <div class="step step-active w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold">1</div>
+      <div class="flex-1 h-px bg-white/15"></div>
+      <div class="step w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border border-white/20">2</div>
+      <div class="flex-1 h-px bg-white/15"></div>
+      <div class="step w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border border-white/20">3</div>
+    </div>
+    <div class="max-w-3xl mx-auto flex justify-between text-[11px] text-smoke mt-2">
+      <span>Servicio</span><span>Fecha y hora</span><span>Tus datos</span>
+    </div>
+  </section>
+
+  <!-- RESERVACIÓN -->
+  <section class="px-6 pb-32 pt-8">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Columna izquierda: servicio + datos -->
+      <div class="space-y-8">
+        <!-- Servicio -->
+        <div class="rounded-2xl border border-white/10 bg-ink2/60 p-7">
+          <h2 class="font-serif text-2xl mb-5">1 · Elige tu servicio</h2>
+          <div class="space-y-3" id="serviceList">
+            <label class="flex items-center justify-between p-4 rounded-xl border border-white/10 cursor-pointer hover:border-gold/50 transition-colors service-card" data-price="desde $100">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="service" value="Cortes de precisión" class="accent-[#c9a24b] w-4 h-4" />
+                <span class="font-medium">Cortes de precisión</span>
+              </div>
+              <span class="text-xs text-smoke">desde $100</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-white/10 cursor-pointer hover:border-gold/50 transition-colors service-card" data-price="desde $300">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="service" value="Alisados, tratamientos y retoques" class="accent-[#c9a24b] w-4 h-4" />
+                <span class="font-medium">Alisados, tratamientos y retoques</span>
+              </div>
+              <span class="text-xs text-smoke">desde $300</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-white/10 cursor-pointer hover:border-gold/50 transition-colors service-card" data-price="desde $500">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="service" value="Mechas y retoque de extensiones" class="accent-[#c9a24b] w-4 h-4" />
+                <span class="font-medium">Mechas y retoque de extensiones</span>
+              </div>
+              <span class="text-xs text-smoke">desde $500</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-white/10 cursor-pointer hover:border-gold/50 transition-colors service-card" data-price="desde $500">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="service" value="Aplicación de extensiones de fibra" class="accent-[#c9a24b] w-4 h-4" />
+                <span class="font-medium">Aplicación de extensiones de fibra</span>
+              </div>
+              <span class="text-xs text-smoke">desde $500</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-white/10 cursor-pointer hover:border-gold/50 transition-colors service-card" data-price="50% enganche">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="service" value="Extensiones de cabello humano" class="accent-[#c9a24b] w-4 h-4" />
+                <span class="font-medium">Extensiones de cabello humano</span>
+              </div>
+              <span class="text-xs text-smoke">50% enganche</span>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-white/10 cursor-pointer hover:border-gold/50 transition-colors service-card" data-price="a cotizar">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="service" value="Colorimetría avanzada (balayage, babylights)" class="accent-[#c9a24b] w-4 h-4" />
+                <span class="font-medium">Colorimetría avanzada</span>
+              </div>
+              <span class="text-xs text-smoke">a cotizar</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Datos -->
+        <div class="rounded-2xl border border-white/10 bg-ink2/60 p-7">
+          <h2 class="font-serif text-2xl mb-5">3 · Tus datos</h2>
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs text-smoke tracking-wide uppercase mb-1.5 block">Nombre completo</label>
+              <input id="nombre" type="text" placeholder="Tu nombre" class="w-full bg-ink/60 border border-white/15 rounded-xl px-4 py-3 text-cream placeholder:text-smoke/50 focus:outline-none focus:border-gold/60 transition-colors" />
+            </div>
+            <div>
+              <label class="text-xs text-smoke tracking-wide uppercase mb-1.5 block">Teléfono (WhatsApp)</label>
+              <input id="telefono" type="tel" placeholder="10 dígitos" class="w-full bg-ink/60 border border-white/15 rounded-xl px-4 py-3 text-cream placeholder:text-smoke/50 focus:outline-none focus:border-gold/60 transition-colors" />
+            </div>
+            <div>
+              <label class="text-xs text-smoke tracking-wide uppercase mb-1.5 block">Notas (opcional)</label>
+              <textarea id="notas" rows="2" placeholder="Algo que quieras contarnos sobre tu cabello..." class="w-full bg-ink/60 border border-white/15 rounded-xl px-4 py-3 text-cream placeholder:text-smoke/50 focus:outline-none focus:border-gold/60 transition-colors resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: calendario + hora -->
+      <div class="space-y-8">
+        <div class="rounded-2xl border border-white/10 bg-ink2/60 p-7">
+          <h2 class="font-serif text-2xl mb-5">2 · Fecha y hora</h2>
+
+          <!-- Navegación mes -->
+          <div class="flex items-center justify-between mb-4">
+            <button id="prevMonth" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 transition-colors flex items-center justify-center">‹</button>
+            <span id="monthLabel" class="font-serif text-xl"></span>
+            <button id="nextMonth" class="w-9 h-9 rounded-full border border-white/15 hover:border-gold/60 transition-colors flex items-center justify-center">›</button>
+          </div>
+
+          <!-- Días de la semana -->
+          <div class="grid grid-cols-7 gap-1 mb-2 text-center text-[11px] uppercase tracking-wider text-smoke">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+
+          <!-- Grid de días -->
+          <div id="calendar" class="grid grid-cols-7 gap-1"></div>
+
+          <!-- Horas -->
+          <div class="mt-6">
+            <p class="text-xs text-smoke tracking-wide uppercase mb-3">Horario disponible</p>
+            <div id="slots" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Resumen + confirmar -->
+        <div class="rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/10 to-transparent p-7">
+          <h2 class="font-serif text-2xl mb-4">Tu reservación</h2>
+          <div id="resumen" class="space-y-2 text-sm text-smoke mb-6">
+            <p>Selecciona servicio, fecha y hora.</p>
+          </div>
+          <button id="confirmar" disabled
+            class="w-full py-4 rounded-full bg-gold text-ink font-semibold tracking-wide text-sm hover:bg-gold2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Confirmar por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-serif italic text-xl">Nemesis <span class="text-gold text-[10px] tracking-[0.35em] uppercase not-italic">Room</span></p>
+      <p class="text-xs text-smoke">Poza Rica · Veracruz · México</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/5210000000000" target="_blank" rel="noopener" aria-label="WhatsApp"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-black/50 hover:scale-110 transition-transform"
+     style="background:#c9a24b;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#0d0d0f"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28z"/></svg>
+  </a>
+
+</main>
+
+<script>
+  const WHATSAPP_NUMBER = '5210000000000'; // TODO: número real de Nancy
+
+  const today = new Date();
+  let currentMonth = today.getMonth();
+  let currentYear = today.getFullYear();
+  let selectedDate = null;   // { y, m, d, dow, iso }
+  let selectedService = null;
+  let selectedPrice = null;
+  let selectedTime = null;
+
+  const monthLabel = document.getElementById('monthLabel');
+  const calendar = document.getElementById('calendar');
+  const slotsEl = document.getElementById('slots');
+  const resumenEl = document.getElementById('resumen');
+  const confirmarBtn = document.getElementById('confirmar');
+
+  const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+  // Horario: Lun-Sáb 9-19, Dom 10-15
+  function generateSlots(dow) {
+    const slots = [];
+    let start = 9, end = 19;
+    if (dow === 0) { start = 10; end = 15; } // domingo
+    for (let h = start; h < end; h++) {
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = h > 12 ? h - 12 : h;
+      slots.push(`${h12}:00 ${ampm}`);
+    }
+    return slots;
+  }
+
+  function isOpenDay(dow) {
+    return true; // Lun(1)-Dom(0), todos abiertos según horario
+  }
+
+  function renderCalendar() {
+    monthLabel.textContent = `${MONTHS[currentMonth]} ${currentYear}`;
+    calendar.innerHTML = '';
+    const firstDay = new Date(currentYear, currentMonth, 1);
+    // getDay(): 0=Dom, queremos Lun=0. Convertir.
+    let startOffset = (firstDay.getDay() + 6) % 7;
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+    for (let i = 0; i < startOffset; i++) {
+      calendar.appendChild(document.createElement('div'));
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(currentYear, currentMonth, d);
+      const dow = date.getDay();
+      const cell = document.createElement('div');
+      cell.className = 'cal-day';
+      cell.textContent = d;
+
+      const iso = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const isToday = date.getTime() === new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+
+      if (isPast) {
+        cell.classList.add('off');
+      } else {
+        if (isToday) cell.classList.add('today');
+        cell.addEventListener('click', () => selectDate(d, dow, iso, date));
+      }
+      if (selectedDate && selectedDate.iso === iso) cell.classList.add('selected');
+      calendar.appendChild(cell);
+    }
+  }
+
+  function selectDate(d, dow, iso, date) {
+    selectedDate = { d, dow, iso, date, label: `${d} ${MONTHS[currentMonth]} ${currentYear}` };
+    renderCalendar();
+    renderSlots();
+    updateResumen();
+  }
+
+  function renderSlots() {
+    slotsEl.innerHTML = '';
+    if (!selectedDate) {
+      slotsEl.innerHTML = '<p class="col-span-3 text-sm text-smoke">Elige primero una fecha.</p>';
+      selectedTime = null;
+      return;
+    }
+    const slots = generateSlots(selectedDate.dow);
+    // Si es hoy, deshabilitar horas pasadas
+    const now = new Date();
+    const isToday = selectedDate.date.getTime() === new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+    slots.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.className = 'slot';
+      btn.textContent = s;
+      const hour = parseInt(s.split(':')[0]) + (s.includes('PM') && !s.startsWith('12') ? 12 : 0) - (s.includes('AM') && s.startsWith('12') ? 12 : 0);
+      const isPastHour = isToday && hour <= now.getHours();
+      if (isPastHour) btn.classList.add('disabled');
+      else {
+        btn.addEventListener('click', () => {
+          selectedTime = s;
+          renderSlots();
+          updateResumen();
+        });
+      }
+      if (selectedTime === s) btn.classList.add('selected');
+      slotsEl.appendChild(btn);
+    });
+  }
+
+  // Servicio
+  document.querySelectorAll('input[name="service"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const card = radio.closest('.service-card');
+      selectedService = radio.value;
+      selectedPrice = card.dataset.price;
+      document.querySelectorAll('.service-card').forEach(c => c.classList.remove('border-gold'));
+      card.classList.add('border-gold');
+      updateResumen();
+    });
+  });
+
+  function updateResumen() {
+    const lines = [];
+    if (selectedService) lines.push(`<p><span class="text-gold">Servicio:</span> ${selectedService} (${selectedPrice})</p>`);
+    else lines.push('<p><span class="text-gold">Servicio:</span> sin seleccionar</p>');
+
+    if (selectedDate) lines.push(`<p><span class="text-gold">Fecha:</span> ${selectedDate.label}</p>`);
+    else lines.push('<p><span class="text-gold">Fecha:</span> sin seleccionar</p>');
+
+    if (selectedTime) lines.push(`<p><span class="text-gold">Hora:</span> ${selectedTime}</p>`);
+    else lines.push('<p><span class="text-gold">Hora:</span> sin seleccionar</p>');
+
+    resumenEl.innerHTML = lines.join('');
+
+    const nombreOk = document.getElementById('nombre').value.trim().length > 0;
+    const telOk = document.getElementById('telefono').value.trim().length >= 10;
+    confirmarBtn.disabled = !(selectedService && selectedDate && selectedTime && nombreOk && telOk);
+  }
+
+  ['nombre','telefono','notas'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateResumen);
+  });
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    if (currentMonth === 0) { currentMonth = 11; currentYear--; }
+    else currentMonth--;
+    renderCalendar();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    if (currentMonth === 11) { currentMonth = 0; currentYear++; }
+    else currentMonth++;
+    renderCalendar();
+  });
+
+  confirmarBtn.addEventListener('click', () => {
+    const nombre = document.getElementById('nombre').value.trim();
+    const tel = document.getElementById('telefono').value.trim();
+    const notas = document.getElementById('notas').value.trim();
+    const msg = `Hola, soy ${nombre}. Quiero agendar una cita en Nemesis Room.` +
+      `\n• Servicio: ${selectedService} (${selectedPrice})` +
+      `\n• Fecha: ${selectedDate.label}` +
+      `\n• Hora: ${selectedTime}` +
+      (notas ? `\n• Notas: ${notas}` : '') +
+      `\n• Mi teléfono: ${tel}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+
+  renderCalendar();
+  renderSlots();
+  updateResumen();
+</script>
+</body>
+</html>
